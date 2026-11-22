@@ -1,0 +1,73 @@
+# ==========================================
+# Dependencies (Node.js)
+# ==========================================
+node_modules/
+.pnp
+.pnp.js
+
+# ==========================================
+# Environment Variables
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# Prisma (Generated Client & Local SQLite DBs)
+# ==========================================
+# Ignore custom generated Prisma client outputs if used
+src/generated/
+generated/
+# Ignore local SQLite databases and journals if any service uses SQLite
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# Testing & Coverage (Jest / Supertest)
+# ==========================================
+coverage/
+.nyc_output/
+junit.xml
+
+# ==========================================
+# Logs & Runtime Data (Morgan / Node)
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# ==========================================
+# Build Outputs & Caches
+# ==========================================
+dist/
+build/
+.cache/
+.eslintcache
+tmp/
+temp/
+
+# ==========================================
+# Docker (Keep main docker-compose.yml, ignore local overrides)
+# ==========================================
+docker-compose.override.yml
+compose.override.yaml
+
+# ==========================================
+# OS & Editor Files (Windows / VS Code)
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

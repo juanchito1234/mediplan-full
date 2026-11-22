@@ -1,0 +1,84 @@
+services:
+  gateway:
+    build:
+      context: ./API-gateway
+    container_name: gateway
+    ports:
+      - "3000:3000"
+    depends_on:
+      - auth
+      - users
+      - patients
+      - diagnostics
+      - documents
+      - schedules
+      - notifications
+    networks:
+      - medcore_net
+
+  auth:
+    build:
+      context: ./auth-service
+    container_name: auth
+    ports:
+      - "3001:3001"
+    networks:
+      - medcore_net
+
+  users:
+    build:
+      context: ./user-service
+    container_name: users
+    ports:
+      - "3002:3002"
+    networks:
+      - medcore_net
+
+  patients:
+    build:
+      context: ./patient-service
+    container_name: patients
+    ports:
+      - "3003:3003"
+    networks:
+      - medcore_net
+
+  diagnostics:
+    build:
+      context: ./diagnostic-service
+    container_name: diagnostics
+    ports:
+      - "3004:3004"
+    networks:
+      - medcore_net
+
+  documents:
+    build: 
+       context: ./document-service
+    container_name: documents
+    ports:
+      - "3005:3005"
+    networks:
+      - medcore_net
+
+  schedules:
+    build: 
+       context: ./schedule-service
+    container_name: schedules
+    ports:
+      - "3006:3006"
+    networks:
+      - medcore_net
+
+  notifications:
+    build:
+      context: ./notifications-service
+    container_name: notifications
+    ports:
+      - "3007:3007" 
+    networks:
+      - medcore_net
+
+networks:
+  medcore_net:
+    driver: bridge
