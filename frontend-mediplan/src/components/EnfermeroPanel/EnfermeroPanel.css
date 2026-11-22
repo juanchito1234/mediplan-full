@@ -1,0 +1,634 @@
+.enfermero-panel {
+  display: flex;
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+.enfermero-main-content {
+  margin-left: 280px;
+  flex: 1;
+  padding: 2rem;
+  transition: margin-left 0.3s ease;
+  min-height: 100vh;
+}
+
+.enfermero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.enfermero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.enfermero-header h1 {
+  color: #2c3e50;
+  font-size: 2rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+
+.enfermero-header p {
+  color: #6c757d;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Botones */
+.btn-primary {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+.btn-secondary {
+  background: #f8f9fa;
+  color: #495057;
+  border: 1px solid #e9ecef;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 13px;
+}
+
+.btn-secondary:hover {
+  background: #e9ecef;
+  border-color: #dee2e6;
+}
+
+.btn-small {
+  background: none;
+  border: 1px solid #e9ecef;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+  color: #495057;
+  margin: 0 0.2rem;
+}
+
+.btn-small:hover {
+  background: #f8f9fa;
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.btn-small.priority {
+  background: #fee;
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.btn-small:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tarjetas de Estadísticas */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  border-left: 4px solid #e74c3c;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  margin-right: 1rem;
+  opacity: 0.8;
+}
+
+.stat-info h3 {
+  margin: 0 0 0.5rem 0;
+  color: #495057;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 0.3rem 0;
+}
+
+.stat-change {
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.stat-change.positive {
+  background: #d4edda;
+  color: #155724;
+}
+
+.stat-change.neutral {
+  background: #f8f9fa;
+  color: #6c757d;
+}
+
+.stat-change.attention {
+  background: #fff3cd;
+  color: #856404;
+}
+
+/* Secciones de Enfermería */
+.enfermero-sections {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.section-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.section-card h3 {
+  color: #2c3e50;
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Lista de Alertas */
+.alerts-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+  border-left: 4px solid;
+}
+
+.alert-item.high {
+  background: #ffeaea;
+  border-left-color: #e74c3c;
+}
+
+.alert-item.medium {
+  background: #fff8e1;
+  border-left-color: #f39c12;
+}
+
+.alert-item.low {
+  background: #e8f4fd;
+  border-left-color: #3498db;
+}
+
+.alert-icon {
+  margin-right: 0.75rem;
+  font-size: 1.2rem;
+  margin-top: 0.1rem;
+}
+
+.alert-info strong {
+  display: block;
+  color: #2c3e50;
+  margin-bottom: 0.3rem;
+  font-size: 14px;
+}
+
+.alert-info p {
+  margin: 0 0 0.3rem 0;
+  color: #6c757d;
+  font-size: 13px;
+}
+
+.alert-info small {
+  color: #adb5bd;
+  font-size: 12px;
+}
+
+/* Lista de Tareas */
+.tasks-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item.completed {
+  opacity: 0.6;
+}
+
+.task-item input[type="checkbox"] {
+  margin-right: 0.75rem;
+  margin-top: 0.2rem;
+  transform: scale(1.2);
+  accent-color: #e74c3c;
+}
+
+.task-item label {
+  flex: 1;
+  cursor: pointer;
+}
+
+.task-item label strong {
+  display: block;
+  color: #2c3e50;
+  margin-bottom: 0.2rem;
+  font-size: 14px;
+}
+
+.task-item label p {
+  margin: 0;
+  color: #6c757d;
+  font-size: 13px;
+}
+
+/* Información de Turno */
+.shift-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.shift-detail strong {
+  display: block;
+  color: #495057;
+  font-size: 12px;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.shift-detail p {
+  margin: 0;
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Acciones Rápidas */
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  font-size: 14px;
+  color: #495057;
+}
+
+.action-btn:hover {
+  background: #fee;
+  border-color: #e74c3c;
+  transform: translateY(-1px);
+}
+
+.action-icon {
+  margin-right: 0.5rem;
+  font-size: 16px;
+}
+
+/* Vista General de Pacientes */
+.patients-overview {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.patients-overview h3 {
+  color: #2c3e50;
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.patients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.patient-summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.patient-summary:hover {
+  background: #f1f1f1;
+}
+
+.patient-room {
+  font-weight: 700;
+  color: #e74c3c;
+  font-size: 16px;
+  min-width: 60px;
+}
+
+.patient-name {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 14px;
+}
+
+.patient-status {
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.patient-status.stable {
+  background: #d4edda;
+  color: #155724;
+}
+
+.patient-status.attention {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.patient-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* Tabla de Pacientes */
+.patients-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.patients-table th {
+  background: #f8f9fa;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 14px;
+}
+
+.patients-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 14px;
+}
+
+.patient-info strong {
+  display: block;
+  color: #2c3e50;
+  margin-bottom: 0.2rem;
+}
+
+.patient-info small {
+  color: #6c757d;
+  font-size: 12px;
+}
+
+/* Badges de Estado */
+.status-badge {
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.status-badge.stable {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-badge.attention {
+  background: #fff3cd;
+  color: #856404;
+}
+
+/* Horario de Medicamentos */
+.medication-schedule {
+  padding: 1.5rem;
+}
+
+.medication-schedule h3 {
+  color: #2c3e50;
+  margin: 0 0 1.5rem 0;
+  font-size: 1.2rem;
+}
+
+.time-slots {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.time-slot {
+  margin-bottom: 1.5rem;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.time-slot.current {
+  border-color: #e74c3c;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.1);
+}
+
+.time-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.time-header strong {
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+.slot-status {
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.slot-status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.slot-status.scheduled {
+  background: #e8f4fd;
+  color: #0066cc;
+}
+
+.medications-list {
+  padding: 1rem;
+}
+
+.medication-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.medication-item:last-child {
+  border-bottom: none;
+}
+
+.med-info strong {
+  display: block;
+  color: #2c3e50;
+  margin-bottom: 0.2rem;
+  font-size: 14px;
+}
+
+.med-info p {
+  margin: 0;
+  color: #6c757d;
+  font-size: 13px;
+}
+
+/* Contenido Placeholder */
+.placeholder-content {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.placeholder-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.placeholder-content h3 {
+  color: #6c757d;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+}
+
+.placeholder-content p {
+  color: #adb5bd;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .enfermero-main-content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .enfermero-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .patients-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .enfermero-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .shift-info {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-summary {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}

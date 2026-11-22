@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Notification {
+  id     String             @id @default(auto()) @map("_id") @db.ObjectId
+  type   NotificationType
+  status NotificationStatus @default(PENDING)
+
+  to      String
+  from    String?
+  subject String?
+  body    String
+
+  templateId String?               @db.ObjectId
+  template   NotificationTemplate? @relation(fields: [templateId], references: [id])
+
+  provider         String
+  externalId       String? // ID del proveedor (ej. Message SID de Twilio)
+  providerResponse Json?
+  errorDetails     String?
+
+  userId            String? @db.ObjectId
+  relatedEntityId   String? @db.ObjectId
+  relatedEntityType String?
+
+  sentAt      DateTime?
+  deliveredAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  logs NotificationLog[]
+}
+
+model NotificationTemplate {
+  id       String           @id @default(auto()) @map("_id") @db.ObjectId
+  name     String           @unique
+  type     NotificationType
+  subject  String?
+  body     String
+  isActive Boolean          @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  notifications Notification[]
+}
+
+model NotificationLog {
+  id             String       @id @default(auto()) @map("_id") @db.ObjectId
+  notificationId String       @db.ObjectId
+  notification   Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+
+  status    NotificationStatus
+  details   String?
+  timestamp DateTime           @default(now())
+}
+
+enum NotificationType {
+  SMS
+  EMAIL
+  WHATSAPP
+  PUSH
+}
+
+enum NotificationStatus {
+  PENDING
+  SENDING
+  SENT
+  DELIVERED
+  FAILED
+  OPENED
+  CLICKED
+}

@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Patient {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId         String   @unique @db.ObjectId // viene del userService
+  documentNumber String   @unique
+  date_of_birth  DateTime
+  age            Int
+  gender         String
+  phone          String?
+  address        String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  state          State    @default(ACTIVE)
+
+  patientHistory PatientHistory?
+}
+
+model PatientHistory {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  patientId       String   @unique @db.ObjectId
+  patient         Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  allergies       String?
+  chronicDiseases String?
+  bloodType       String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  medicalRecords String[]
+  appointments   String[]
+}
+
+enum State {
+  ACTIVE
+  INACTIVE
+}

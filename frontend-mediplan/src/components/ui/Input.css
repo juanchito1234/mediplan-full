@@ -1,0 +1,459 @@
+/* Estilos del Sistema de Inputs Médicos */
+
+.input-medical-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.input-medical-container.input-medical--full-width {
+  width: 100%;
+}
+
+/* Labels médicos */
+.input-medical__label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--neutral-800);
+  display: block;
+  margin-bottom: var(--space-1);
+  transition: var(--transition-fast);
+}
+
+.input-medical__label--error {
+  color: var(--error-600);
+}
+
+.input-medical__required {
+  color: var(--error-500);
+  margin-left: var(--space-1);
+}
+
+/* Wrapper del input */
+.input-medical__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Estilos base del input médico */
+.input-medical {
+  width: 100%;
+  font-family: var(--font-family-primary);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.5;
+  background: var(--neutral-50);
+  border: 2px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  transition: var(--transition-base);
+  outline: none;
+
+  &::placeholder {
+    color: var(--neutral-400);
+    opacity: 1;
+  }
+
+  &:focus {
+    background: var(--neutral-50);
+    border-color: var(--primary-700);
+    box-shadow: 0 0 0 3px rgba(37, 37, 126, 0.1);
+  }
+
+  &:disabled {
+    background: var(--neutral-100);
+    color: var(--neutral-500);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+/* Tamaños de inputs médicos */
+.input-medical--small {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  min-height: 2rem;
+}
+
+.input-medical--medium {
+  border: 1px solid #aaa;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-base);
+  min-height: 2.75rem;
+}
+
+.input-medical--large {
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-lg);
+  min-height: 3.5rem;
+}
+
+/* Variantes de inputs médicos */
+.input-medical--default {
+  /* Ya definido en el base */
+}
+
+.input-medical--outlined {
+  background: transparent;
+  border-color: var(--primary-600);
+
+  &:focus {
+    border-color: var(--primary-700);
+    background: white;
+  }
+}
+
+.input-medical--filled {
+  background: var(--primary-50);
+  border-color: transparent;
+
+  &:focus {
+    background: white;
+    border-color: var(--primary-500);
+  }
+}
+
+/* Estados de validación */
+.input-medical--error {
+  border-color: var(--error-500);
+  background: var(--error-50);
+
+  &:focus {
+    border-color: var(--error-600);
+    box-shadow: 0 0 0 3px var(--error-500) 20;
+  }
+}
+
+.input-medical--success {
+  border-color: var(--success-500);
+  background: var(--success-50);
+
+  &:focus {
+    border-color: var(--success-600);
+    box-shadow: 0 0 0 3px var(--success-500) 20;
+  }
+}
+
+/* Inputs con iconos */
+.input-medical--with-icon.input-medical--icon-left {
+  padding-left: var(--space-12);
+}
+
+.input-medical--with-icon.input-medical--icon-right {
+  padding-right: var(--space-12);
+}
+
+.input-medical__icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--neutral-400);
+  transition: var(--transition-fast);
+  pointer-events: none;
+}
+
+.input-medical__icon--left {
+  left: var(--space-3);
+}
+
+.input-medical__icon--right {
+  right: var(--space-3);
+}
+
+.input-medical:focus + .input-medical__icon,
+.input-medical__wrapper:has(.input-medical:focus) .input-medical__icon {
+  color: var(--primary-500);
+}
+
+/* Mensajes de validación */
+.input-medical__message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  margin-top: var(--space-1);
+}
+
+.input-medical__message--error {
+  color: var(--error-600);
+}
+
+.input-medical__message--success {
+  color: var(--success-600);
+}
+
+.input-medical__message-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+/* Estilos para Textarea médico */
+.textarea-medical {
+  width: 100%;
+  font-family: var(--font-family-primary);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--neutral-900);
+  background: var(--neutral-50);
+  border: 2px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  transition: var(--transition-base);
+  outline: none;
+  resize: vertical;
+  min-height: 100px;
+
+  &::placeholder {
+    color: var(--neutral-400);
+    opacity: 1;
+  }
+
+  &:focus {
+    background: white;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px var(--primary-500) 20;
+  }
+
+  &:disabled {
+    background: var(--neutral-100);
+    color: var(--neutral-500);
+    cursor: not-allowed;
+    opacity: 0.6;
+    resize: none;
+  }
+}
+
+/* Tamaños de textarea */
+.textarea-medical--small {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  min-height: 80px;
+}
+
+.textarea-medical--medium {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-base);
+  min-height: 100px;
+}
+
+.textarea-medical--large {
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-lg);
+  min-height: 120px;
+}
+
+/* Estados de textarea */
+.textarea-medical--error {
+  border-color: var(--error-500);
+  background: var(--error-50);
+
+  &:focus {
+    border-color: var(--error-600);
+    box-shadow: 0 0 0 3px var(--error-500) 20;
+  }
+}
+
+.textarea-medical--success {
+  border-color: var(--success-500);
+  background: var(--success-50);
+
+  &:focus {
+    border-color: var(--success-600);
+    box-shadow: 0 0 0 3px var(--success-500) 20;
+  }
+}
+
+/* Animaciones de entrada para inputs */
+.input-medical-container {
+  animation: slideInUp 0.3s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estados de hover mejorados */
+.input-medical:hover:not(:disabled):not(:focus) {
+  border-color: var(--neutral-300);
+  background: white;
+}
+
+.textarea-medical:hover:not(:disabled):not(:focus) {
+  border-color: var(--neutral-300);
+  background: white;
+}
+
+/* Grupos de inputs médicos */
+.input-medical-group {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.input-medical-group .input-medical-container {
+  flex: 1;
+}
+
+/* Input de búsqueda médico especializado */
+.input-medical--search {
+  background: white;
+  border-color: var(--primary-200);
+  border-radius: var(--radius-full);
+
+  &:focus {
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* Sistema Responsive Completo para Inputs Médicos */
+
+/* Mobile - Menos de 640px */
+@media (max-width: 639px) {
+  .input-medical--small {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+    min-height: 2rem;
+  }
+
+  .input-medical--medium {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    min-height: 2.5rem;
+  }
+
+  .input-medical--large {
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-base);
+    min-height: 2.75rem;
+  }
+
+  .textarea-medical--small {
+    padding: var(--space-2) var(--space-3);
+    min-height: 70px;
+  }
+
+  .textarea-medical--medium {
+    padding: var(--space-2) var(--space-3);
+    min-height: 80px;
+  }
+
+  .textarea-medical--large {
+    padding: var(--space-3) var(--space-4);
+    min-height: 100px;
+  }
+
+  .input-medical--with-icon.input-medical--icon-left {
+    padding-left: var(--space-10);
+  }
+
+  .input-medical--with-icon.input-medical--icon-right {
+    padding-right: var(--space-10);
+  }
+
+  .input-medical__icon--left {
+    left: var(--space-2);
+  }
+
+  .input-medical__icon--right {
+    right: var(--space-2);
+  }
+
+  .input-medical__label {
+    font-size: var(--text-xs);
+  }
+
+  .input-medical__message {
+    font-size: var(--text-xs);
+  }
+
+  /* Grupos de inputs apilados en móvil */
+  .input-medical-group {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+
+/* Tablet - 640px a 1023px */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .input-medical--small {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    min-height: 2.25rem;
+  }
+
+  .input-medical--medium {
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-base);
+    min-height: 2.75rem;
+  }
+
+  .input-medical--large {
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-lg);
+    min-height: 3.25rem;
+  }
+
+  .textarea-medical--small {
+    min-height: 75px;
+  }
+
+  .textarea-medical--medium {
+    min-height: 90px;
+  }
+
+  .textarea-medical--large {
+    min-height: 110px;
+  }
+
+  /* Grupos horizontales en tablet si hay espacio */
+  .input-medical-group {
+    flex-direction: row;
+    gap: var(--space-4);
+  }
+}
+
+/* Desktop - 1024px en adelante */
+@media (min-width: 1024px) {
+  .input-medical--small {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    min-height: 2.5rem;
+  }
+
+  .input-medical--medium {
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-base);
+    min-height: 3rem;
+  }
+
+  .input-medical--large {
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-lg);
+    min-height: 3.5rem;
+  }
+
+  .textarea-medical--small {
+    min-height: 80px;
+  }
+
+  .textarea-medical--medium {
+    min-height: 100px;
+  }
+
+  .textarea-medical--large {
+    min-height: 120px;
+  }
+
+  /* Grupos horizontales completos en desktop */
+  .input-medical-group {
+    flex-direction: row;
+    gap: var(--space-6);
+  }
+}

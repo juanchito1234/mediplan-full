@@ -1,0 +1,681 @@
+/* ================== ELEGANT MEDIPLAN BUTTONS ================== */
+
+.btn-medical {
+  /* Base styles - Fundamentos elegantes */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 0.5rem);
+  font-family: var(--font-family-primary, "Inter", sans-serif);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-tight, 1.25);
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg, 0.75rem);
+  transition: all var(--transition-base, 0.25s ease);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+  backdrop-filter: blur(8px);
+
+  /* Estados base */
+  &:focus-visible {
+    outline: 3px solid var(--color-primary, #00275d);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px rgba(0, 39, 93, 0.15);
+  }
+
+  &:disabled,
+  &.btn-medical--loading {
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Efecto de carga */
+  &.btn-medical--loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: btn-spin 1s linear infinite;
+  }
+}
+
+/* ========== VARIANTES DE BOTONES ELEGANTES ========== */
+
+/* Botón Primario - Azul Marino Elegante */
+.btn-medical--primary {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary, #00275d) 0%,
+    var(--color-primary-light, #003875) 100%
+  );
+  color: var(--color-white, #ffffff);
+  border-color: var(--color-primary, #00275d);
+  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1)),
+    0 0 0 1px rgba(0, 39, 93, 0.1);
+}
+
+.btn-medical--primary:hover:not(:disabled):not(.btn-medical--loading) {
+  background: var(--color-primary);
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1)),
+    0 0 0 1px rgba(0, 39, 93, 0.2);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.btn-medical--primary:active:not(:disabled):not(.btn-medical--loading) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+}
+
+/* Botón Secundario - Azul Moderno */
+.btn-medical--secondary {
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary, #2563eb) 0%,
+    var(--color-secondary-light, #60a5fa) 100%
+  );
+  color: var(--color-white, #ffffff);
+  border-color: var(--color-secondary, #2563eb);
+  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1)),
+    0 0 0 1px rgba(37, 99, 235, 0.1);
+}
+
+.btn-medical--secondary:hover:not(:disabled):not(.btn-medical--loading) {
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary-light, #60a5fa) 0%,
+    var(--color-secondary, #2563eb) 100%
+  );
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1)),
+    0 0 0 1px rgba(37, 99, 235, 0.2);
+  transform: translateY(-2px);
+}
+
+.btn-medical--secondary:active:not(:disabled):not(.btn-medical--loading) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+}
+
+/* ========== BOTONES OUTLINE ========== */
+
+/* Outline Primario */
+.btn-medical--outline {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-primary, #00275d);
+  border: 2px solid var(--color-primary, #00275d);
+  backdrop-filter: blur(10px);
+}
+
+.btn-medical--outline:hover:not(:disabled):not(.btn-medical--loading) {
+  background: var(--color-primary, #00275d);
+  color: var(--color-white, #ffffff);
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));
+  transform: translateY(-2px);
+}
+
+.btn-medical--outline:active:not(:disabled):not(.btn-medical--loading) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+}
+
+/* Outline Secundario */
+.btn-medical--outline-secondary {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-secondary, #2563eb);
+  border: 2px solid var(--color-secondary, #2563eb);
+  backdrop-filter: blur(10px);
+}
+
+.btn-medical--outline-secondary:hover:not(:disabled):not(
+    .btn-medical--loading
+  ) {
+  background: var(--color-secondary, #2563eb);
+  color: var(--color-white, #ffffff);
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));
+  transform: translateY(-2px);
+}
+
+.btn-medical--outline-secondary:active:not(:disabled):not(
+    .btn-medical--loading
+  ) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+}
+
+/* ========== BOTONES GHOST ========== */
+
+/* Ghost Primario */
+.btn-medical--ghost {
+  background: transparent;
+  color: var(--color-primary, #00275d);
+  border: 1px solid transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.btn-medical--ghost:hover:not(:disabled):not(.btn-medical--loading) {
+  background: rgba(0, 39, 93, 0.1);
+  color: var(--color-primary-dark, #001a42);
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-medical--ghost:active:not(:disabled):not(.btn-medical--loading) {
+  background: rgba(0, 39, 93, 0.15);
+}
+
+/* Ghost Secundario */
+.btn-medical--ghost-secondary {
+  background: transparent;
+  color: var(--color-secondary, #2563eb);
+  border: 1px solid transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.btn-medical--ghost-secondary:hover:not(:disabled):not(.btn-medical--loading) {
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--color-secondary-dark, #1d4ed8);
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-medical--ghost-secondary:active:not(:disabled):not(.btn-medical--loading) {
+  background: rgba(37, 99, 235, 0.15);
+}
+
+/* Botón Success - Verde Médico */
+.btn-medical--success {
+  background: linear-gradient(
+    135deg,
+    var(--color-success, #059669) 0%,
+    var(--color-success-light, #10b981) 100%
+  );
+  color: var(--color-white, #ffffff);
+  border-color: var(--color-success, #059669);
+  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1)),
+    0 0 0 1px rgba(5, 150, 105, 0.1);
+}
+
+.btn-medical--success:hover:not(:disabled):not(.btn-medical--loading) {
+  background: linear-gradient(
+    135deg,
+    var(--color-success-light, #10b981) 0%,
+    var(--color-success, #059669) 100%
+  );
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1)),
+    0 0 0 1px rgba(5, 150, 105, 0.2);
+  transform: translateY(-2px);
+}
+
+.btn-medical--success:active:not(:disabled):not(.btn-medical--loading) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+}
+
+/* Botón Warning - Naranja Médico */
+.btn-medical--warning {
+  background: linear-gradient(
+    135deg,
+    var(--color-warning, #d97706) 0%,
+    var(--color-warning-light, #f59e0b) 100%
+  );
+  color: var(--color-white, #ffffff);
+  border-color: var(--color-warning, #d97706);
+  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1)),
+    0 0 0 1px rgba(217, 119, 6, 0.1);
+}
+
+.btn-medical--warning:hover:not(:disabled):not(.btn-medical--loading) {
+  background: linear-gradient(
+    135deg,
+    var(--color-warning-light, #f59e0b) 0%,
+    var(--color-warning, #d97706) 100%
+  );
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1)),
+    0 0 0 1px rgba(217, 119, 6, 0.2);
+  transform: translateY(-2px);
+}
+
+.btn-medical--warning:active:not(:disabled):not(.btn-medical--loading) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+}
+
+/* Botón Error/Danger - Rojo Médico */
+.btn-medical--error,
+.btn-medical--danger {
+  background: linear-gradient(
+    135deg,
+    var(--color-error, #dc2626) 0%,
+    var(--color-error-light, #ef4444) 100%
+  );
+  color: var(--color-white, #ffffff);
+  border-color: var(--color-error, #dc2626);
+  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1)),
+    0 0 0 1px rgba(220, 38, 38, 0.1);
+}
+
+.btn-medical--error:hover:not(:disabled):not(.btn-medical--loading),
+.btn-medical--danger:hover:not(:disabled):not(.btn-medical--loading) {
+  background: linear-gradient(
+    135deg,
+    var(--color-error-light, #ef4444) 0%,
+    var(--color-error, #dc2626) 100%
+  );
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1)),
+    0 0 0 1px rgba(220, 38, 38, 0.2);
+  transform: translateY(-2px);
+}
+
+.btn-medical--error:active:not(:disabled):not(.btn-medical--loading),
+.btn-medical--danger:active:not(:disabled):not(.btn-medical--loading) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+}
+
+/* ========== TAMAÑOS DE BOTONES ELEGANTES ========== */
+
+/* Botón pequeño */
+.btn-medical--small {
+  height: var(--button-height-sm, 2rem);
+  padding: 0 var(--button-padding-x-sm, 0.75rem);
+  font-size: var(--font-size-xs, 0.75rem);
+  gap: var(--space-1, 0.25rem);
+}
+
+.btn-medical--small .btn-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Botón mediano (default) */
+.btn-medical--medium {
+  height: var(--button-height-md, 2.5rem);
+  padding: 0 var(--button-padding-x-md, 1rem);
+  font-size: var(--font-size-sm, 0.875rem);
+  gap: var(--space-2, 0.5rem);
+}
+
+.btn-medical--medium .btn-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Botón grande */
+.btn-medical--large {
+  height: var(--button-height-lg, 3rem);
+  padding: 0 var(--button-padding-x-lg, 1.5rem);
+  font-size: var(--font-size-base, 1rem);
+  gap: var(--space-3, 0.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.btn-medical--large .btn-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ========== BOTONES CON ICONOS ========== */
+
+/* Solo icono */
+.btn-medical--icon-only {
+  width: var(--button-height-md, 2.5rem);
+  height: var(--button-height-md, 2.5rem);
+  padding: 0;
+  border-radius: var(--radius-full, 50%);
+}
+
+.btn-medical--icon-only.btn-medical--small {
+  width: var(--button-height-sm, 2rem);
+  height: var(--button-height-sm, 2rem);
+}
+
+.btn-medical--icon-only.btn-medical--large {
+  width: var(--button-height-lg, 3rem);
+  height: var(--button-height-lg, 3rem);
+}
+
+/* Icono a la izquierda */
+.btn-medical--icon-left {
+  flex-direction: row;
+}
+
+/* Icono a la derecha */
+.btn-medical--icon-right {
+  flex-direction: row-reverse;
+}
+
+/* Estilos del icono */
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast, 0.15s ease);
+}
+
+.btn-medical:hover:not(:disabled) .btn-icon {
+  transform: scale(1.1);
+}
+
+/* ========== UTILIDADES ========== */
+
+/* Botón de ancho completo */
+.btn-medical--full-width {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ========== GRUPOS DE BOTONES ========== */
+
+.btn-group,
+.btn-medical-group {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: var(--radius-lg, 0.75rem);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+}
+
+.btn-group .btn-medical,
+.btn-medical-group .btn-medical {
+  border-radius: 0;
+  border-right-width: 0;
+  flex: 1;
+}
+
+.btn-group .btn-medical:first-child,
+.btn-medical-group .btn-medical:first-child {
+  border-top-left-radius: var(--radius-lg, 0.75rem);
+  border-bottom-left-radius: var(--radius-lg, 0.75rem);
+}
+
+.btn-group .btn-medical:last-child,
+.btn-medical-group .btn-medical:last-child {
+  border-top-right-radius: var(--radius-lg, 0.75rem);
+  border-bottom-right-radius: var(--radius-lg, 0.75rem);
+  border-right-width: 1px;
+}
+
+.btn-group .btn-medical:not(:last-child),
+.btn-medical-group .btn-medical:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ========== BOTONES ESPECIALES ========== */
+
+/* Botón Glassmorphism */
+.btn-medical--glass {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--color-primary, #00275d);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px rgba(0, 39, 93, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-medical--glass:hover:not(:disabled):not(.btn-medical--loading) {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 12px 40px rgba(0, 39, 93, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-medical--glass:active:not(:disabled):not(.btn-medical--loading) {
+  transform: translateY(0);
+  box-shadow: 0 4px 16px rgba(0, 39, 93, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Botón Gradient Avanzado */
+.btn-medical--gradient {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary, #00275d) 0%,
+    var(--color-secondary, #2563eb) 50%,
+    var(--color-primary-light, #003875) 100%
+  );
+  color: var(--color-white, #ffffff);
+  border: none;
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1)),
+    0 0 20px rgba(0, 39, 93, 0.2);
+}
+
+.btn-medical--gradient:hover:not(:disabled):not(.btn-medical--loading) {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light, #003875) 0%,
+    var(--color-secondary-light, #60a5fa) 50%,
+    var(--color-primary, #00275d) 100%
+  );
+  box-shadow: var(--shadow-xl, 0 20px 25px -5px rgba(0, 0, 0, 0.1)),
+    0 0 30px rgba(0, 39, 93, 0.3);
+  transform: translateY(-3px);
+}
+
+.btn-medical--gradient:active:not(:disabled):not(.btn-medical--loading) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1)),
+    0 0 15px rgba(0, 39, 93, 0.2);
+}
+
+/* Botón flotante */
+.btn-medical--floating {
+  position: fixed;
+  bottom: var(--space-6, 1.5rem);
+  right: var(--space-6, 1.5rem);
+  z-index: var(--z-tooltip, 1070);
+  border-radius: var(--radius-full, 50%);
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  box-shadow: var(--shadow-2xl, 0 25px 50px -12px rgba(0, 0, 0, 0.25));
+}
+
+.btn-medical--floating:hover:not(:disabled):not(.btn-medical--loading) {
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: var(--shadow-2xl, 0 25px 50px -12px rgba(0, 0, 0, 0.25)),
+    0 0 40px rgba(0, 39, 93, 0.3);
+}
+
+/* ========== ANIMACIONES ========== */
+
+@keyframes btn-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes btn-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+/* Botón con efecto de pulso */
+.btn-medical--pulse {
+  animation: btn-pulse 2s ease-in-out infinite;
+}
+
+/* ========== RESPONSIVE DESIGN ELEGANTE ========== */
+
+/* Mobile (< 640px) */
+@media (max-width: 639px) {
+  .btn-medical {
+    font-size: var(--font-size-sm, 0.875rem);
+    padding: 0 var(--space-3, 0.75rem);
+    height: var(--button-height-md, 2.5rem);
+  }
+
+  .btn-medical--small {
+    height: var(--space-8, 2rem);
+    padding: 0 var(--space-2, 0.5rem);
+    font-size: var(--font-size-xs, 0.75rem);
+  }
+
+  .btn-medical--large {
+    height: var(--space-12, 3rem);
+    padding: 0 var(--space-4, 1rem);
+    font-size: var(--font-size-base, 1rem);
+  }
+
+  .btn-group,
+  .btn-medical-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-group .btn-medical,
+  .btn-medical-group .btn-medical {
+    border-radius: 0;
+    border-right-width: 1px;
+    border-bottom-width: 0;
+  }
+
+  .btn-group .btn-medical:first-child,
+  .btn-medical-group .btn-medical:first-child {
+    border-top-left-radius: var(--radius-lg, 0.75rem);
+    border-top-right-radius: var(--radius-lg, 0.75rem);
+    border-bottom-left-radius: 0;
+  }
+
+  .btn-group .btn-medical:last-child,
+  .btn-medical-group .btn-medical:last-child {
+    border-bottom-left-radius: var(--radius-lg, 0.75rem);
+    border-bottom-right-radius: var(--radius-lg, 0.75rem);
+    border-top-right-radius: 0;
+    border-bottom-width: 1px;
+  }
+
+  .btn-group .btn-medical:not(:last-child),
+  .btn-medical-group .btn-medical:not(:last-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-medical--floating {
+    bottom: var(--space-4, 1rem);
+    right: var(--space-4, 1rem);
+    width: 48px;
+    height: 48px;
+  }
+
+  /* Botones responsivos toman ancho completo en móvil */
+  .btn-medical-responsive {
+    width: 100%;
+  }
+}
+
+/* Tablet (640px - 1024px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .btn-medical {
+    font-size: var(--font-size-sm, 0.875rem);
+  }
+
+  .btn-medical--large {
+    font-size: var(--font-size-lg, 1.125rem);
+  }
+
+  .btn-medical-responsive {
+    width: auto;
+    min-width: 120px;
+  }
+}
+
+/* Desktop (> 1024px) */
+@media (min-width: 1024px) {
+  .btn-medical:hover:not(:disabled):not(.btn-medical--loading) {
+    transform: translateY(-2px);
+  }
+
+  .btn-medical--glass:hover:not(:disabled):not(.btn-medical--loading),
+  .btn-medical--gradient:hover:not(:disabled):not(.btn-medical--loading) {
+    transform: translateY(-3px);
+  }
+
+  .btn-medical:active:not(:disabled):not(.btn-medical--loading) {
+    transform: translateY(0);
+  }
+
+  .btn-medical-responsive {
+    width: auto;
+  }
+}
+
+/* ========== ACCESIBILIDAD ========== */
+
+/* Alto contraste */
+@media (prefers-contrast: high) {
+  .btn-medical {
+    border-width: 2px;
+    font-weight: var(--font-weight-bold, 700);
+  }
+
+  .btn-medical--ghost,
+  .btn-medical--glass {
+    border-width: 2px;
+    border-color: currentColor;
+  }
+}
+
+/* Reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .btn-medical,
+  .btn-icon,
+  .btn-medical--pulse {
+    transition: none;
+    animation: none;
+    transform: none !important;
+  }
+}
+
+/* ========== LEGACY SUPPORT ========== */
+
+/* Soporte para clases antiguas */
+.btn-medical__text {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+
+.btn-medical__spinner {
+  animation: btn-spin 1s linear infinite;
+}
+
+#root
+  > div
+  > div
+  > div.paciente-main-content
+  > div
+  > div
+  > div
+  > div.card-footer
+  > button {
+  display: none !important;
+}
+

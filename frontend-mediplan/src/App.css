@@ -1,0 +1,25 @@
+/* App Global Styles */
+.App {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Login Page Styles */
+.App > div:has(.login-container) {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #ccc;
+  font-family: "Arial", sans-serif;
+}
+
+/* Dashboard and other pages */
+.App > div:has(.header),
+.App > div:has(.sidebar) {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}

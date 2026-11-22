@@ -1,0 +1,396 @@
+/* Contenedor Principal del Login Médico */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: linear-gradient(
+    135deg,
+    var(--primary-700) 0%,
+    var(--neutral-900) 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efectos de fondo médicos */
+.login-container::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(37, 40, 80, 0.1) 0%,
+    transparent 70%
+  );
+  animation: backgroundFloat 20s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes backgroundFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-20px, -20px) rotate(90deg);
+  }
+  50% {
+    transform: translate(20px, -20px) rotate(180deg);
+  }
+  75% {
+    transform: translate(-20px, 20px) rotate(270deg);
+  }
+}
+
+/* Card del Login */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Header de la Card de Login */
+.login-card__header {
+  text-align: center;
+  padding: var(--space-8) var(--space-6) var(--space-6);
+  background: linear-gradient(
+    135deg,
+    rgba(37, 40, 80, 0.05) 0%,
+    rgba(0, 0, 0, 0.02) 100%
+  );
+}
+
+.login-card__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.medical-logo {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--primary-700), var(--primary-500));
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neutral-50);
+  box-shadow: 0 8px 32px rgba(37, 40, 80, 0.3);
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.login-card__title {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--neutral-900);
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.login-card__subtitle {
+  font-size: var(--text-base);
+  color: var(--neutral-600);
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Body de la Card de Login */
+.login-card__body {
+  padding: var(--space-6);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Grupo de input de contraseña con toggle */
+.password-input-group {
+  position: relative;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: var(--space-4);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-2);
+  color: var(--neutral-400);
+  border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+  z-index: 10;
+
+  &:hover {
+    color: var(--primary-600);
+    background: var(--primary-50);
+  }
+
+  &:focus {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+    color: var(--primary-600);
+  }
+}
+
+/* Acciones del Login */
+.login-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+/* Enlace de "Olvidaste tu contraseña" */
+.login-forgot-password {
+  text-align: center;
+  margin-top: var(--space-2);
+}
+
+.forgot-password-link {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: var(--spacing-xs) 0;
+  position: relative;
+}
+
+.forgot-password-link:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+.forgot-password-link:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.login-submit-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.login-submit-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: var(--transition-slow);
+}
+
+.login-submit-btn:hover::before {
+  left: 100%;
+}
+
+/* Ajustes específicos para el input de contraseña con toggle */
+.password-input-group .input-medical {
+  padding-right: var(--space-12);
+}
+
+/* Sistema Responsive Completo para Login Médico */
+
+/* Mobile - Menos de 640px */
+@media (max-width: 639px) {
+  .login-container {
+    padding: var(--space-3);
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height para móviles */
+  }
+
+  .login-card {
+    max-width: 100%;
+    margin: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .login-card__header {
+    padding: var(--space-4) var(--space-3) var(--space-3);
+  }
+
+  .login-card__body {
+    padding: var(--space-3);
+  }
+
+  .login-form {
+    gap: var(--space-4);
+  }
+
+  .medical-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .login-card__logo {
+    gap: var(--space-2);
+  }
+
+  .login-card__title {
+    font-size: var(--text-xl);
+  }
+
+  .login-card__subtitle {
+    font-size: var(--text-sm);
+  }
+
+  .password-toggle-btn {
+    right: var(--space-3);
+    padding: var(--space-1);
+  }
+
+  .password-toggle-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Tablet - 640px a 1023px */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .login-container {
+    padding: var(--space-6);
+  }
+
+  .login-card {
+    max-width: 480px;
+  }
+
+  .login-card__header {
+    padding: var(--space-6) var(--space-5) var(--space-5);
+  }
+
+  .login-card__body {
+    padding: var(--space-5);
+  }
+
+  .login-form {
+    gap: var(--space-5);
+  }
+
+  .medical-logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .login-card__title {
+    font-size: var(--text-2xl);
+  }
+
+  .login-card__subtitle {
+    font-size: var(--text-base);
+  }
+}
+
+/* Desktop - 1024px en adelante */
+@media (min-width: 1024px) {
+  .login-container {
+    padding: var(--space-8);
+  }
+
+  .login-card {
+    max-width: 420px;
+  }
+
+  .login-card__header {
+    padding: var(--space-8) var(--space-6) var(--space-6);
+  }
+
+  .login-card__body {
+    padding: var(--space-6);
+  }
+
+  .login-form {
+    gap: var(--space-6);
+  }
+
+  .medical-logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .login-card__title {
+    font-size: var(--text-3xl);
+  }
+
+  .login-card__subtitle {
+    font-size: var(--text-base);
+  }
+
+  /* Efectos hover mejorados en desktop */
+  .login-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-2xl);
+  }
+}
+
+/* Wide Desktop - 1400px en adelante */
+@media (min-width: 1400px) {
+  .login-container {
+    padding: var(--space-10);
+  }
+
+  .login-card {
+    max-width: 480px;
+  }
+}
+
+/* Estados de carga y animaciones específicas */
+.login-card.animate-fade-in {
+  animation: loginCardFadeIn 0.6s ease-out;
+}
+
+@keyframes loginCardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mejoras de accesibilidad para el login */
+.login-container:focus-within .medical-logo {
+  box-shadow: var(--shadow-xl);
+}
+
+/* Estados hover mejorados */
+.login-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2xl);
+}

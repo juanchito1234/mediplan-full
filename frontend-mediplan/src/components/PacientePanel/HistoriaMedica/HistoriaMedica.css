@@ -1,0 +1,646 @@
+/* ================== HISTORIA MÉDICA - MODERN MINIMALIST DESIGN ================== */
+
+.historia-medica-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================== HEADER ================== */
+
+.historia-header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 3px solid #e2e8f0;
+}
+
+.header-content .main-title {
+  margin: 0 0 0.5rem 0;
+  color: var(--color-primary, #00275d);
+  font-size: 2.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-content .subtitle {
+  margin: 0;
+  color: #64748b;
+  font-size: 1.1rem;
+  padding-left: 3rem;
+}
+
+/* ================== LOADING & ERROR STATES ================== */
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e2e8f0;
+  border-top: 4px solid var(--color-primary, #00275d);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-container p {
+  color: #64748b;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.error-container {
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border: 2px solid #94a3b8;
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.error-icon svg {
+  color: #64748b;
+}
+
+.error-message {
+  color: #475569;
+  font-size: 1.1rem;
+  margin: 1rem 0 0 0;
+  font-weight: 500;
+}
+
+/* ================== CONTENT SECTIONS ================== */
+
+.historia-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.info-section {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.info-section:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.section-title {
+  margin: 0;
+  color: var(--color-primary, #00275d);
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-badge {
+  background: linear-gradient(135deg, var(--color-primary, #00275d), #003875);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* ================== PATIENT INFO GRID ================== */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  border-left: 4px solid #60a5fa;
+  transition: all 0.3s ease;
+}
+
+.info-item:hover {
+  background: #f1f5f9;
+  transform: translateX(4px);
+  border-left-color: var(--color-primary, #00275d);
+}
+
+.info-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.info-label {
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-value {
+  font-size: 1.125rem;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.info-value.highlight {
+  color: var(--color-primary, #00275d);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* ================== MEDICAL INFO GRID ================== */
+
+.medical-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.medical-card {
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 2px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.medical-card:hover {
+  border-color: var(--color-primary, #00275d);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 39, 93, 0.15);
+}
+
+.medical-card-icon {
+  color: #60a5fa;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.medical-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.medical-card-label {
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.medical-card-value {
+  font-size: 1.5rem;
+  color: var(--color-primary, #00275d);
+  font-weight: 700;
+}
+
+.blood-type-card {
+  border-left: 4px solid #94a3b8;
+}
+
+.blood-type-card .medical-card-icon {
+  color: #94a3b8;
+}
+
+.stats-card {
+  border-left: 4px solid #60a5fa;
+}
+
+/* ================== MEDICAL DETAIL SECTIONS ================== */
+
+.medical-detail-section {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border-left: 4px solid;
+}
+
+.allergies-section {
+  background: linear-gradient(135deg, #f8fafc, #ffffff);
+  border-left-color: #94a3b8;
+}
+
+.chronic-section {
+  background: linear-gradient(135deg, #eff6ff, #ffffff);
+  border-left-color: #60a5fa;
+}
+
+.emergency-section {
+  background: linear-gradient(135deg, #f1f5f9, #ffffff);
+  border-left-color: #475569;
+}
+
+.detail-title {
+  margin: 0 0 0.75rem 0;
+  color: var(--color-primary, #00275d);
+  font-size: 1.125rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.detail-content {
+  margin: 0;
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ================== RECORDS GRID ================== */
+
+.records-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 1.5rem;
+}
+
+.record-card-modern {
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border-radius: 16px;
+  border: 2px solid #e2e8f0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.record-card-modern:hover {
+  border-color: var(--color-primary, #00275d);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(0, 39, 93, 0.15);
+}
+
+.record-card-header {
+  background: linear-gradient(135deg, var(--color-primary, #00275d), #003875);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.record-date-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.record-doctor-badge {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.record-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.record-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.record-field.full-width {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+
+.record-label {
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.record-value {
+  font-size: 1rem;
+  color: #1e293b;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.record-value.notes {
+  font-style: italic;
+  color: #475569;
+}
+
+/* ================== APPOINTMENTS GRID ================== */
+
+.appointments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+  gap: 1.5rem;
+}
+
+.appointment-card-modern {
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border-radius: 16px;
+  border: 2px solid #e2e8f0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.appointment-card-modern:hover {
+  border-color: var(--color-primary, #00275d);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(0, 39, 93, 0.15);
+}
+
+.appointment-card-header {
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.appointment-date-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.appointment-status-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.appointment-status-badge.scheduled {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.appointment-status-badge.completed {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.appointment-status-badge.cancelled {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.appointment-status-badge.pending {
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.appointment-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.appointment-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #f1f5f9;
+  border-radius: 12px;
+  
+}
+
+.appointment-reason span {
+  font-size: 1.125rem;
+  color: #1e293b;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.appointment-doctor {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  border-left: 4px solid #94a3b8;
+}
+
+.doctor-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.doctor-name {
+  font-size: 1rem;
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.doctor-specialty {
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.appointment-notes {
+  padding: 1rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  border-left: 4px solid #cbd5e1;
+}
+
+.notes-label {
+  display: block;
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.notes-content {
+  font-size: 1rem;
+  color: #475569;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ================== NO DATA STATE ================== */
+
+.no-data-container {
+  background: white;
+  border-radius: 16px;
+  padding: 4rem 2rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.no-data-icon {
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.no-data-container h3 {
+  margin: 0 0 0.75rem 0;
+  color: var(--color-primary, #00275d);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.no-data-container p {
+  margin: 0;
+  color: #64748b;
+  font-size: 1.125rem;
+}
+
+/* ================== RESPONSIVE DESIGN ================== */
+
+@media (max-width: 1024px) {
+  .records-grid,
+  .appointments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .historia-medica-container {
+    padding: 1rem;
+  }
+
+  .header-content .main-title {
+    font-size: 2rem;
+  }
+
+  .header-content .subtitle {
+    padding-left: 0;
+    font-size: 1rem;
+  }
+
+  .info-section {
+    padding: 1.5rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .medical-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .records-grid,
+  .appointments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .record-card-header,
+  .appointment-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content .main-title {
+    font-size: 1.5rem;
+    gap: 0.5rem;
+  }
+
+  .info-section {
+    padding: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+  }
+
+  .medical-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .appointment-reason,
+  .appointment-doctor,
+  .appointment-notes {
+    padding: 0.75rem;
+  }
+}

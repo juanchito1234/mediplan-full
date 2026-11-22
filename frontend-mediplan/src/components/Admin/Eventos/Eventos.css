@@ -1,0 +1,261 @@
+﻿/* Import shared admin styles */
+@import '../common/AdminCommon.css';
+
+/* Eventos Specific Styles */
+.eventos {
+  padding: var(--spacing-xl);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Calendar Layout */
+.calendar-container {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+.calendar-main {
+  background: white;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.calendar-header h3 {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: var(--font-size-xl);
+}
+
+.calendar-nav {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.nav-btn {
+  padding: var(--spacing-sm);
+  border: 1px solid var(--border-color);
+  background: white;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.calendar-day {
+  background: white;
+  padding: var(--spacing-md);
+  min-height: 80px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.calendar-day:hover {
+  background: var(--accent-color);
+}
+
+.calendar-day.other-month {
+  background: #f8f9fa;
+  color: var(--text-secondary);
+}
+
+.calendar-day.today {
+  background: var(--primary-color);
+  color: white;
+}
+
+.day-number {
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+.day-events {
+  margin-top: var(--spacing-xs);
+}
+
+.event-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--success-color);
+  border-radius: 50%;
+  margin: 2px;
+  display: inline-block;
+}
+
+/* Events Sidebar */
+.events-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.upcoming-events {
+  background: white;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.upcoming-events h3 {
+  margin: 0 0 var(--spacing-lg) 0;
+  color: var(--primary-color);
+  font-size: var(--font-size-lg);
+}
+
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.event-item {
+  padding: var(--spacing-md);
+  border-left: 4px solid var(--primary-color);
+  background: var(--accent-color);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.event-item .event-time {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.event-item .event-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: var(--spacing-xs) 0;
+}
+
+.event-item .event-type {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* Event Types */
+.event-types {
+  background: white;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.event-types h4 {
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--text-primary);
+}
+
+.type-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.type-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.type-item:hover {
+  background: var(--accent-color);
+}
+
+.type-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.type-color.consulta {
+  background: var(--primary-color);
+}
+
+.type-color.cirugia {
+  background: var(--danger-color);
+}
+
+.type-color.reunion {
+  background: var(--warning-color);
+}
+
+.type-color.capacitacion {
+  background: var(--success-color);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .calendar-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .events-sidebar {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 768px) {
+  .eventos {
+    padding: var(--spacing-md);
+  }
+  
+  .calendar-header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: stretch;
+  }
+  
+  .calendar-grid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  
+  .calendar-day {
+    min-height: 60px;
+    padding: var(--spacing-sm);
+  }
+  
+  .events-sidebar {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-day {
+    min-height: 40px;
+    padding: var(--spacing-xs);
+  }
+  
+  .day-number {
+    font-size: 12px;
+  }
+}
