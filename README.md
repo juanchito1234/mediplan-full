@@ -130,9 +130,3 @@ cd auth-service
 npm install
 npm run dev
 ```
-
-Para ejecutar la suite de pruebas automatizadas con Jest y Supertest dentro de un servicio:
-
-```bash
-npm test
-```
