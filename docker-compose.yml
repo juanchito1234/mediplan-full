@@ -79,6 +79,17 @@ services:
     networks:
       - medcore_net
 
+  frontend:
+    build:
+      context: ./frontend-mediplan
+    container_name: frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - gateway
+    networks:
+      - medcore_net
+
 networks:
   medcore_net:
     driver: bridge
